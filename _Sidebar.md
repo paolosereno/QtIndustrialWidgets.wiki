@@ -2,6 +2,7 @@
 
 - **[Home](Home)**
 - **[Getting Started](Getting-Started)**
+- **[Examples](Examples)**
 - **[Widgets Reference](Widgets)**
   - [RadialGauge](Widgets#radialgauge)
   - [LinearGauge](Widgets#lineargauge)

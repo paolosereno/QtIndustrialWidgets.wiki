@@ -24,6 +24,15 @@ Circular gauge for speed, pressure, temperature and similar values (`qiw::Radial
 - **Rendering**: the static scale is cached in a pixmap and rebuilt on geometry or appearance changes; a value change
   redraws the needle and the display.
 
+```cpp
+auto *g = new qiw::RadialGauge(this);
+g->setRange(0.0, 8000.0);
+g->setWarningThreshold(6000.0);
+g->setErrorThreshold(7000.0);
+g->setUnit(QStringLiteral("RPM"));
+g->setValue(6400.0);
+```
+
 ## LinearGauge
 
 <img src="images/linear-gauge-thermometer.png" alt="LinearGauge" width="120">
@@ -36,6 +45,14 @@ Bar gauge and thermometer (`qiw::LinearGauge`).
   gradient fill (`gradientLiquid`).
 - **Scale and display**: major and minor ticks with labels (`scaleVisible`), optional digital display with `precision`
   and `unit`.
+
+```cpp
+auto *g = new qiw::LinearGauge(this);
+g->setThermometerMode(true);
+g->setRange(0.0, 120.0);
+g->setUnit(QStringLiteral("°C"));
+g->setValue(88.0);
+```
 
 ## SevenSegmentDisplay
 
@@ -51,6 +68,13 @@ Vector seven-segment display for numeric readouts (`qiw::SevenSegmentDisplay`).
   Upper- and lower-case input give the same pattern, except `C`/`c` (two patterns) and `r` (lower case only); any
   other character is shown blank.
 
+```cpp
+auto *d = new qiw::SevenSegmentDisplay(this);
+d->setDigitCount(6);
+d->setDecimalPlaces(1);
+d->setValue(142.6);
+```
+
 ## LedIndicator
 
 <img src="images/led-indicator-on.png" alt="LedIndicator" width="140">
@@ -61,6 +85,12 @@ LED indicator lamp (`qiw::LedIndicator`).
 - **State**: `on`, with `toggle()`, and blinking (`blinking`) at `blinkRateMs`.
 - **Label**: `labelText`, drawn in `textColor` (or the palette's window text colour when `textColor` is not set).
 - **Interaction**: optional (`clickable`), emitting `clicked()`.
+
+```cpp
+auto *led = new qiw::LedIndicator(QColor(46, 204, 113), this);
+led->setLabelText(QStringLiteral("RUN"));
+led->setOn(true);
+```
 
 ## IndustrialKnob
 
@@ -75,6 +105,13 @@ Rotary knob (`qiw::IndustrialKnob`).
   Home/End.
 - **Rendering**: the knob has a serrated grip of 32 teeth; ticks and scale are cached, so a rotation redraws only the
   moving parts.
+
+```cpp
+auto *k = new qiw::IndustrialKnob(this);
+k->setRange(0.0, 8000.0);
+k->setUnit(QStringLiteral("RPM"));
+k->setValue(2400.0);
+```
 
 ## StripChart
 
@@ -96,6 +133,13 @@ Live, scrolling multi-channel chart for acquisition data (`qiw::StripChart`). Gu
 - **Performance**: measured paint and insertion times, with the targets that are not yet met, are in the
   [Benchmark Report](Benchmarks).
 
+```cpp
+auto *c = new qiw::StripChart(this);
+c->setTimeSpan(std::chrono::seconds(10));
+const int ch = c->addChannel(QStringLiteral("Sine"), QColor(0, 229, 255));
+c->addSample(ch, std::chrono::nanoseconds(0), 0.0);
+```
+
 ## IndustrialSwitch
 
 <img src="images/industrial-switch-guarded-toggle.png" alt="IndustrialSwitch" width="180">
@@ -108,6 +152,14 @@ Toggle or rocker switch (`qiw::IndustrialSwitch`).
 - **Orientation**: `Qt::Vertical` or `Qt::Horizontal`.
 - **Details**: optional status LED (`hasLed`), animated movement (`animated`), mouse click and drag, and the keys
   Space, Return and the arrows.
+
+```cpp
+auto *sw = new qiw::IndustrialSwitch(this);
+sw->setHasSafetyGuard(true);
+sw->setLabel(QStringLiteral("PUMP"));
+sw->setLabelOff(QStringLiteral("OFF"));
+sw->setLabelOn(QStringLiteral("ON"));
+```
 
 ## LevelMeter
 
@@ -122,6 +174,15 @@ Multi-channel level meter (`qiw::LevelMeter`).
   second.
 - **Orientation and scale**: vertical or horizontal, optional scale (`scaleVisible`) with a `unit` such as dB.
 
+```cpp
+auto *m = new qiw::LevelMeter(this);
+m->setChannelCount(2);
+m->setRange(-60.0, 6.0);
+m->setPeakHoldEnabled(true);
+m->setValue(0, -12.0);
+m->setValue(1, -4.0);
+```
+
 ## AnnunciatorPanel
 
 <img src="images/annunciator-panel-alarms.png" alt="AnnunciatorPanel" width="640">
@@ -134,6 +195,14 @@ Alarm annunciator grid following the ISA-18.1 sequences A and M (`qiw::Annunciat
   `setLampTest()`; `audibleHornChanged(bool)` reports the horn state. Clicking an unacknowledged tile acknowledges it
   (`tileClicked(int)`).
 
+```cpp
+auto *p = new qiw::AnnunciatorPanel(this);
+p->setGridSize(2, 2);
+p->setTileText(0, 0, QStringLiteral("PRESS HIGH"));
+p->setTileSeverity(0, 0, qiw::AnnunciatorPanel::Severity::Critical);
+p->setAlarmActive(0, 0, true);
+```
+
 ## Compass
 
 <img src="images/compass-heading-up.png" alt="Compass" width="300">
@@ -145,6 +214,14 @@ Heading indicator (`qiw::Compass`).
   difference from the heading is `courseDeviation`.
 - **Card**: cardinal (N, E, S, W) and intercardinal (NE, SE, SW, NW) labels and three-digit degree numbers.
 - **References**: lubber line (`lubberLineVisible`) and digital heading readout (`digitalReadoutVisible`).
+
+```cpp
+auto *c = new qiw::Compass(this);
+c->setDisplayMode(qiw::Compass::DisplayMode::HeadingUp);
+c->setHeading(47.0);
+c->setTargetHeading(75.0);
+c->setHeadingBugVisible(true);
+```
 
 ## CircularBargraph
 
@@ -161,6 +238,14 @@ Bargraph of curved segments on an arc (`qiw::CircularBargraph`).
 - **Value state**: `valueState()` reports `Valid`, `Underrange`, `Overrange` or `Invalid`. Out-of-range inputs
   (including ±Inf) are shown at the range bound with the end segment blinking and a `<` / `>` readout; a NaN input is
   shown as `Invalid` (all segments unlit, readout `---`). `rawValue()` keeps the unclamped input.
+
+```cpp
+auto *b = new qiw::CircularBargraph(this);
+b->setRange(0.0, 100.0);
+b->setSegmentCount(24);
+b->setPeakHoldEnabled(true);
+b->setValue(68.0);
+```
 
 ## AnalysisChart
 
@@ -179,3 +264,12 @@ Offline review of recorded multi-channel data (`qiw::AnalysisChart`). Guide: [an
 - **Performance**: the target of #25 (redraw after a zoom or pan step ≤ 16.7 ms for 4 channels × 10 M samples at
   1920 px) is not met; tables, method and cause in the
   [Benchmark Report](Benchmarks#analysischart-performance-benchmarks).
+
+```cpp
+auto *c = new qiw::AnalysisChart(this);
+const int ch = c->addChannel(QStringLiteral("Pressure"), QColor(0, 229, 255));
+c->setChannelData(ch, timestamps.data(), values.data(), timestamps.size());
+c->resetView();
+```
+
+For full 1-widget and 2-widget examples, see [Examples](Examples).

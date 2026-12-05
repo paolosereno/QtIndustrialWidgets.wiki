@@ -13,6 +13,7 @@ Welcome to the **QtIndustrialWidgets** Wiki!
 ## Documentation Index
 
 - **[Getting Started](Getting-Started)** — Requirements, CMake `FetchContent`, `find_package`, `.deb` packages, vcpkg, Conan 2, and a minimal C++ example.
+- **[Examples](Examples)** — Beginner-friendly 1-widget and 2-widget examples showing how to configure and connect widgets.
 - **[Widgets Reference](Widgets)** — Feature overview of all 12 widgets with showcase previews.
 - **[StripChart Guide](StripChart-Guide)** — Live, scrolling multi-channel chart, M4 decimation, gaps/dropouts, and autoscale.
 - **[AnalysisChart Guide](AnalysisChart-Guide)** — Offline analysis chart for recorded data, zoom/pan, and multi-rate traces.
